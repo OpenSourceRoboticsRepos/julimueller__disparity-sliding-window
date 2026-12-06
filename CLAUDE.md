@@ -37,3 +37,10 @@ docker build --progress=plain -t osrr/julimueller__disparity-sliding-window:demo
 docker run --rm --cpus=3 -v $PWD/cache:/data osrr/julimueller__disparity-sliding-window:demo   # N_FRAMES=100 N_SS=30
 ```
 CPU only; no GPU needed.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/julimueller__disparity-sliding-window:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/julimueller__disparity-sliding-window:demo osrr/julimueller__disparity-sliding-window:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
