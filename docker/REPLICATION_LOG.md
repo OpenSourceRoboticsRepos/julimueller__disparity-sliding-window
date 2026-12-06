@@ -92,7 +92,8 @@ SelectiveSearch  500   | 0.677 / 0.41   | 0.258 / 0.10   |   3636.9 /  2630.0 | 
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2018/repos/julimueller__disparity-sliding-window
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/julimueller__disparity-sliding-window.git
+cd julimueller__disparity-sliding-window
 docker build --progress=plain -t osrr/julimueller__disparity-sliding-window:demo .
 docker run --rm --cpus=3 --name osrr_dsw -v /data/ecervera/replication_scratch/julimueller__disparity-sliding-window:/data \
     osrr/julimueller__disparity-sliding-window:demo          # env: N_FRAMES=100 N_SS=30
