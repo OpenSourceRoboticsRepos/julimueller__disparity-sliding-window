@@ -4,23 +4,23 @@ year: 2018
 repo: julimueller__disparity-sliding-window
 url: https://github.com/julimueller/disparity-sliding-window
 commit: c95dff4
-paper: Disparity Sliding Window: Object Proposals from Disparity Images
+paper: "Disparity Sliding Window: Object Proposals from Disparity Images"
 languages: C++, Python 2 (Boost.Python wrapper)
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/dsw_kitti_eval.cpp, docker/baselines_eval.py, docker/dsw_python_smoke.py, docker/fetch_kitti_subset.py, docker/compare.py
 base_image: ubuntu:16.04
-gpu_required: no
+gpu_required: "no"
 data: downloaded public KITTI 2D object training subset (labels+calib zips 32 MB, 100 left/right PNG pairs with pedestrians via HTTP range requests, ~220 MB)
 demo: SGBM disparity + DSW pedestrian proposals on 100 KITTI frames (208 pedestrians); recall@IoU 0.3/0.5/0.7, PPI, runtime vs paper Table III/IV and vs opencv-contrib EdgeBoxes / Selective Search; Python wrapper smoke test
 run_command: docker build --progress=plain -t osrr/julimueller__disparity-sliding-window:demo . && docker run --rm --cpus=3 --name osrr_dsw -v $SCRATCH:/data osrr/julimueller__disparity-sliding-window:demo
 result: success
-result_detail: KITTI 100 frames/208 peds: DSW Delta=0.1/0.3/0.5 recall@0.5 = 0.85/0.81/0.81 (paper 0.88/0.85/0.77), 1.1-3.0 ms/frame (paper 2.7-10 ms); EdgeBoxes best 0.77 @0.43-0.48 s, SelectiveSearch 0.40/0.26 @3.6-4.3 s; [demo] RESULT: PASS
+result_detail: "KITTI 100 frames/208 peds: DSW Delta=0.1/0.3/0.5 recall@0.5 = 0.85/0.81/0.81 (paper 0.88/0.85/0.77), 1.1-3.0 ms/frame (paper 2.7-10 ms); EdgeBoxes best 0.77 @0.43-0.48 s, SelectiveSearch 0.40/0.26 @3.6-4.3 s; [demo] RESULT: PASS"
 fixes: forced -include iostream via CXX env (pyboost_cvconverter.hpp lacks <iostream>); forced PythonLibs to 2.7 (CMake picked python3 headers -> numpy import_array error); headless C++/Python eval drivers replacing imshow-based demos with hard-coded /scratch paths; clone disparity per config (generate() writes NaNs into its input)
 image_size: 1.19 GB
 build_minutes: 5
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
